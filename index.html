@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>받는이: 없음 — 전남친·전여친·짝사랑 익명 편지 담벼락</title>
+<meta name="color-scheme" content="light only">
+<meta name="supported-color-schemes" content="light">
 <meta name="description" content="받는이: 없음 — 전남친, 전여친, 전애인, 짝사랑, 이별 후 재회하고 싶거나 보내지 못한 마음을 익명으로 남겨 두는 담벼락입니다.">
 <meta name="keywords" content="받는이 없음, 전남친, 전여친, 전애인, 재회, 이별, 사랑, 짝사랑, 익명 편지, 익명 담벼락, 온라인 절">
 <meta name="theme-color" content="#dfd0a8">
@@ -44,6 +46,15 @@
   }
 
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+  /* 안드로이드 강제 다크 모드(Force Dark)가 아이보리 종이를 검게 뒤집지 못하게 고정 */
+  :root, html, body, .topbar, .note, .sheet, .search-wrap input, .add-btn {
+    color-scheme: light only !important;
+    forced-color-adjust: none !important;
+    -webkit-forced-color-adjust: none !important;
+  }
+  html { color-scheme: light only !important; }
+  body { background: var(--wall-base) !important; color: var(--ink) !important; }
 
   html, body {
     margin: 0;
@@ -1152,16 +1163,27 @@
         };
       });
     }
+    var liveVisible = live.filter(function (n) {
+      return hiddenIds.indexOf(n.id) === -1;
+    });
     var samples = SAMPLE_NOTES.map(function (s) {
       return {
         id: s.id, hint: s.hint, body: s.body, shade: s.shade, size: s.size,
         pin: !!s.pin, tape: !!s.tape, created_at: null,
         isSample: true, isLocal: false, isDb: false
       };
-    });
-    return live.concat(samples).filter(function (n) {
+    }).filter(function (n) {
       return hiddenIds.indexOf(n.id) === -1;
-    }).map(function (n) {
+    });
+
+    // 공용 DB에 실제 쪽지가 쌓이면, 마지막 벽을 꽉 채울 만큼만 예시를 남김
+    // (예: 실제 25장 → 예시 5장으로 1벽 30장, 실제 30장 → 예시 0장, 실제 31장 → 예시 29장으로 2벽)
+    if (HAS_SUPABASE && liveVisible.length > 0) {
+      var fill = (PAGE_SIZE - (liveVisible.length % PAGE_SIZE)) % PAGE_SIZE;
+      samples = samples.slice(0, fill);
+    }
+
+    return liveVisible.concat(samples).map(function (n) {
       n.isFresh = (freshId !== null && n.id === freshId);
       return n;
     });
