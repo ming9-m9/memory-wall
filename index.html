@@ -1,0 +1,1653 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>받는이: 없음 — 전남친·전여친·짝사랑 익명 편지 담벼락</title>
+<meta name="description" content="받는이: 없음 — 전남친, 전여친, 전애인, 짝사랑, 이별 후 재회하고 싶거나 보내지 못한 마음을 익명으로 남겨 두는 담벼락입니다.">
+<meta name="keywords" content="받는이 없음, 전남친, 전여친, 전애인, 재회, 이별, 사랑, 짝사랑, 익명 편지, 익명 담벼락, 온라인 절">
+<meta name="theme-color" content="#dfd0a8">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="받는이: 없음">
+<meta property="og:title" content="받는이: 없음 — 전남친·전여친·짝사랑 익명 편지 담벼락">
+<meta property="og:description" content="전남친, 전여친, 전애인, 짝사랑… 이별 후 재회하고 싶거나 보내지 못한 사랑의 마음을 둘만 아는 날짜·애칭과 함께 익명으로 붙여 두는 담벼락입니다.">
+<meta property="og:url" content="https://ming9-m9.github.io/memory-wall/">
+<meta property="og:image" content="https://ming9-m9.github.io/memory-wall/wall-bg.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="받는이: 없음 — 전남친·전여친·짝사랑 익명 편지 담벼락">
+<meta name="twitter:description" content="전남친, 전여친, 전애인, 짝사랑, 이별 후 재회… 보내지 못한 마음을 익명으로 남겨 두는 담벼락.">
+<meta name="twitter:image" content="https://ming9-m9.github.io/memory-wall/wall-bg.jpg">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&family=Hahmlet:wght@400;500;700&family=Nanum+Pen+Script&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --wall-base: #dfd0a8;
+    --ink: #2b241c;
+    --ink-soft: #5c4f3d;
+    --ink-faint: #84755d;
+    --paper-1: #f7f3e8;
+    --paper-2: #efe7cf;
+    --paper-3: #f3e9c1;
+    --paper-4: #e9dec2;
+    --paper-5: #faf6ed;
+    --bar-bg: rgba(246, 239, 220, 0.86);
+    --line: rgba(74, 58, 36, 0.16);
+    --accent: #3d3123;
+    --accent-ink: #faf5e8;
+    --danger: #9f3e2e;
+    --mark: #f6e07a;
+    --font-ui: "Hahmlet", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+    --font-hand: "Gaegu", "Nanum Pen Script", cursive;
+    --font-pen: "Nanum Pen Script", "Gaegu", cursive;
+  }
+
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    background: var(--wall-base);
+    color: var(--ink);
+    font-family: var(--font-ui);
+    overflow: hidden;
+  }
+
+  button { font-family: inherit; }
+
+  /* ===== 햇살 드는 회벽 배경 (전체 화면, 이음매 없음) ===== */
+  .wall-bg {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    background: url("wall-bg.jpg") center center / cover no-repeat #cbb996;
+  }
+  .wall-bg::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(110% 80% at 78% 6%, rgba(255, 248, 222, 0.28), transparent 58%),
+      linear-gradient(180deg, rgba(255, 255, 255, 0.04), rgba(56, 40, 18, 0.10));
+  }
+  .wall-grain {
+    position: fixed;
+    inset: 0;
+    z-index: 2;
+    pointer-events: none;
+    opacity: 0.055;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.92' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  /* ===== 떠 있는 상단 바 ===== */
+  .topbar {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 40;
+    padding: calc(10px + env(safe-area-inset-top)) 12px 10px;
+    background: var(--bar-bg);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--line);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .top-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .brand {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2px;
+    min-width: 0;
+    flex: 1 1 auto;
+    overflow: hidden;
+  }
+  .brand-line {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    min-width: 0;
+    max-width: 100%;
+  }
+  .brand h1 {
+    margin: 0;
+    font-size: 19px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+    white-space: nowrap;
+    flex: 0 0 auto;
+  }
+  .brand .tagline {
+    font-size: 11.5px;
+    color: var(--ink-faint);
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    min-width: 0;
+  }
+  .brand .status {
+    font-size: 10.5px;
+    color: var(--ink-faint);
+    opacity: 0.85;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 100%;
+  }
+  .add-btn {
+    flex-shrink: 0;
+    border: 1px solid var(--accent);
+    background: var(--accent);
+    color: var(--accent-ink);
+    padding: 7px 13px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    letter-spacing: -0.01em;
+    transition: transform 0.12s ease, opacity 0.12s ease;
+  }
+  .add-btn:active { transform: scale(0.96); }
+
+  .search-row { display: flex; align-items: center; gap: 8px; }
+  .search-wrap {
+    flex: 1;
+    position: relative;
+    display: flex;
+    align-items: center;
+    min-width: 0;
+  }
+  .search-wrap input {
+    width: 100%;
+    height: 36px;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    background: rgba(255, 252, 244, 0.9);
+    padding: 0 34px 0 14px;
+    font-family: inherit;
+    font-size: 13px;
+    color: var(--ink);
+    outline: none;
+  }
+  .search-wrap input::placeholder { color: var(--ink-faint); }
+  .search-wrap input:focus { border-color: rgba(61, 49, 35, 0.45); background: #fffdf8; }
+  .clear-btn {
+    position: absolute;
+    right: 8px;
+    border: none;
+    background: transparent;
+    color: var(--ink-faint);
+    font-size: 16px;
+    cursor: pointer;
+    padding: 4px;
+    display: none;
+  }
+  .clear-btn.show { display: block; }
+  .count-pill {
+    flex-shrink: 0;
+    font-size: 11.5px;
+    color: var(--ink-soft);
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+  }
+  .refresh-btn {
+    flex-shrink: 0;
+    width: 36px;
+    height: 36px;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    background: rgba(255, 252, 244, 0.9);
+    color: var(--ink-soft);
+    font-size: 15px;
+    line-height: 1;
+    padding: 0;
+    cursor: pointer;
+  }
+  .refresh-btn.hide { display: none; }
+  .refresh-btn.spin { animation: spin 0.9s linear infinite; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  /* ===== 담벼락 뷰포트 ===== */
+  .wall-viewport {
+    position: fixed;
+    inset: 0;
+    z-index: 1;
+    padding-top: 102px; /* JS가 실제 상단바 높이로 맞춤 */
+    overflow: auto;
+    -webkit-overflow-scrolling: touch;
+    background: transparent;
+    overscroll-behavior: contain;
+  }
+  .wall-sizer {
+    position: relative;
+    width: 900px;
+    height: 1200px;
+    margin: 0 auto;
+    overflow: hidden;
+  }
+  .wall-canvas {
+    position: absolute;
+    left: 0; top: 0;
+    width: 900px;
+    height: 1200px;
+    transform-origin: 0 0;
+    overflow: visible;
+  }
+
+  /* ===== 종이 쪽지 (콜라주 실루엣) ===== */
+  .note {
+    position: absolute;
+    width: 282px;
+    min-height: 226px;
+    padding: 22px 18px 18px;
+    border: none;
+    text-align: left;
+    color: #211a12;
+    cursor: pointer;
+    border-radius: 1px 1px 3px 1px;
+    background:
+      linear-gradient(135deg, rgba(255,255,255,0.52) 0%, rgba(255,255,255,0.0) 42%, rgba(92,68,36,0.08) 100%),
+      var(--paper-1);
+    box-shadow:
+      0 1px 0 rgba(255,255,255,0.65) inset,
+      0 -1px 0 rgba(62,44,20,0.08) inset,
+      14px 22px 26px -14px rgba(28, 19, 8, 0.50),
+      5px 9px 14px -5px rgba(28, 19, 8, 0.30),
+      1px 2px 3px rgba(28, 19, 8, 0.18);
+    transform: rotate(var(--rot, 0deg));
+    transform-origin: 50% 8%;
+    transition: transform 0.24s cubic-bezier(.22,.8,.32,1), box-shadow 0.24s ease, opacity 0.2s ease, filter 0.2s ease;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    overflow: visible;
+    -webkit-appearance: none;
+    appearance: none;
+  }
+  .note::before {
+    content: "";
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 22px;
+    background: linear-gradient(180deg, rgba(255,253,245,0.5), rgba(0,0,0,0.025));
+    pointer-events: none;
+  }
+  .note::after {
+    content: "";
+    position: absolute;
+    right: -1px; bottom: -1px;
+    width: 34px; height: 22px;
+    background: linear-gradient(148deg, transparent 42%, rgba(28, 19, 8, 0.14) 74%, rgba(255,255,255,0.35) 100%);
+    filter: blur(0.4px);
+    transform: skewX(-6deg);
+    pointer-events: none;
+  }
+
+  .note.shade-1 { background-color: var(--paper-1); }
+  .note.shade-2 { background-color: var(--paper-2); }
+  .note.shade-3 { background-color: var(--paper-3); }
+  .note.shade-4 { background-color: var(--paper-4); }
+  .note.shade-5 { background-color: var(--paper-5); }
+
+  /* 기본 모양: 크기 변형 */
+  .note.shape-note { width: 282px; min-height: 226px; padding: 22px 18px 18px; }
+  .note.shape-note.size-sm { width: 256px; min-height: 206px; padding: 20px 16px 16px; }
+  .note.shape-note.size-md { width: 282px; min-height: 226px; padding: 22px 18px 18px; }
+  .note.shape-note.size-lg { width: 300px; min-height: 244px; padding: 24px 19px 19px; }
+
+  /* 줄 노트 편지지 */
+  .note.shape-letter {
+    width: 278px;
+    min-height: 252px;
+    padding: 20px 14px 16px;
+    background-image:
+      repeating-linear-gradient(180deg, transparent 0, transparent 22px, rgba(96,78,52,0.11) 23px),
+      linear-gradient(135deg, rgba(255,255,255,0.48) 0%, rgba(92,68,36,0.07) 100%);
+  }
+  .note.shape-letter .note-body { font-size: 16.5px; line-height: 1.42; -webkit-line-clamp: 5; }
+
+  /* 길쭉한 메모 띠 */
+  .note.shape-strip {
+    width: 294px;
+    min-height: 166px;
+    padding: 14px 16px 12px;
+    background-image:
+      linear-gradient(115deg, rgba(255,255,255,0.55) 0%, rgba(92,68,36,0.09) 100%);
+  }
+  .note.shape-strip .note-hint { font-size: 25px; }
+  .note.shape-strip .note-body { font-size: 14.5px; line-height: 1.3; -webkit-line-clamp: 2; opacity: 0.8; }
+
+  /* 찢어진 쪽지 */
+  .note.shape-torn {
+    width: 274px;
+    min-height: 228px;
+    border-radius: 2px;
+    clip-path: polygon(0 0, 100% 0, 100% 93%, 91% 99%, 82% 94%, 71% 100%, 58% 94%, 46% 99%, 33% 93%, 20% 100%, 9% 94%, 0 98%);
+    padding-bottom: 20px;
+  }
+
+  /* 엽서형 카드 */
+  .note.shape-card {
+    width: 282px;
+    min-height: 218px;
+    border: 1px solid rgba(90, 72, 44, 0.22);
+    background-image:
+      linear-gradient(140deg, rgba(255,255,255,0.6) 0%, rgba(164,142,102,0.12) 100%);
+  }
+
+  .note:hover,
+  .note:active {
+    z-index: 28 !important;
+    transform: rotate(0deg) scale(1.07);
+    box-shadow:
+      0 14px 26px -8px rgba(40, 28, 12, 0.34),
+      0 4px 10px -2px rgba(40, 28, 12, 0.18);
+  }
+  .note:focus-visible { outline: 2px solid #2f261b; outline-offset: 3px; }
+
+  /* 압정 */
+  .note.pin .pin-dot {
+    position: absolute;
+    top: 7px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 32% 28%, #5e503d 0%, #241b12 62%, #110c07 100%);
+    box-shadow:
+      4px 5px 4px rgba(18, 12, 4, 0.42),
+      0 1px 1px rgba(255,255,255,0.22) inset;
+    z-index: 3;
+  }
+  /* 테이프 */
+  .note.tape::before {
+    top: -5px;
+    left: 50%;
+    right: auto;
+    transform: translateX(-50%) rotate(-1.5deg);
+    width: 44px;
+    height: 14px;
+    background: rgba(242, 233, 204, 0.72);
+    box-shadow: 0 1px 2px rgba(45, 34, 18, 0.14);
+  }
+
+  .note-hint {
+    margin: 6px 0 9px;
+    font-family: var(--font-hand);
+    font-size: 31px;
+    line-height: 1.08;
+    font-weight: 700;
+    color: #211b14;
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+  }
+  .note.size-sm .note-hint { font-size: 27px; }
+  .note.size-lg .note-hint { font-size: 34px; }
+
+  .note-body {
+    font-family: var(--font-pen);
+    font-size: 23px;
+    line-height: 1.24;
+    color: rgba(43, 36, 28, 0.78);
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+  }
+  .note-body.is-sealed {
+    color: var(--ink-faint);
+    font-family: var(--font-ui);
+    font-size: 11px;
+    letter-spacing: 0.02em;
+    opacity: 0.8;
+    -webkit-line-clamp: 1;
+  }
+  /* 긴 글은 글자를 조금 줄여 최대한 다 보이게 */
+  .note .note-hint.hint-long { font-size: 22px; }
+  .note .note-body.len-long { font-size: 17px; line-height: 1.36; -webkit-line-clamp: 5; }
+  .note .note-body.len-xl { font-size: 14px; line-height: 1.4; -webkit-line-clamp: 8; }
+
+  .note-foot {
+    margin-top: 8px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 6px;
+    font-size: 9.5px;
+    color: rgba(92, 79, 61, 0.68);
+    font-family: var(--font-ui);
+    letter-spacing: 0.01em;
+  }
+
+  mark {
+    background: var(--mark);
+    color: #1f1912;
+    padding: 0 2px;
+    border-radius: 2px;
+  }
+
+  /* ===== 모달 공통 ===== */
+  .backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 80;
+    background: rgba(34, 26, 16, 0.56);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 18px;
+  }
+  .backdrop.open { display: flex; }
+
+  .sheet {
+    width: 100%;
+    max-width: 380px;
+    max-height: 88vh;
+    overflow-y: auto;
+    border-radius: 6px;
+    background: var(--paper-1);
+    color: var(--ink);
+    padding: 24px 22px 20px;
+    box-shadow: 0 24px 50px -12px rgba(20, 14, 6, 0.55);
+    position: relative;
+  }
+  .sheet.shade-1 { background: var(--paper-1); }
+  .sheet.shade-2 { background: var(--paper-2); }
+  .sheet.shade-3 { background: var(--paper-3); }
+  .sheet.shade-4 { background: var(--paper-4); }
+  .sheet.shade-5 { background: var(--paper-5); }
+
+  .sheet-close {
+    position: absolute;
+    top: 10px; right: 12px;
+    border: none;
+    background: transparent;
+    font-size: 22px;
+    color: var(--ink-faint);
+    cursor: pointer;
+    padding: 4px 8px;
+  }
+
+  .detail-meta { font-size: 11px; color: var(--ink-faint); margin-bottom: 10px; padding-right: 22px; }
+  .detail-hint {
+    margin: 0 0 14px;
+    font-family: var(--font-hand);
+    font-size: 32px;
+    line-height: 1.1;
+    font-weight: 700;
+    color: #1f1912;
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+  }
+  .detail-body {
+    margin: 0 0 22px;
+    font-family: var(--font-pen);
+    font-size: 26px;
+    line-height: 1.42;
+    color: #2b241c;
+    white-space: pre-wrap;
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+    cursor: copy;
+  }
+  .detail-actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px dashed rgba(74, 58, 36, 0.22);
+    padding-top: 12px;
+    gap: 8px;
+  }
+  .text-btn {
+    border: none;
+    background: transparent;
+    font-size: 12.5px;
+    color: var(--ink-soft);
+    cursor: pointer;
+    padding: 6px 8px;
+  }
+  .text-btn.danger { color: var(--danger); font-weight: 700; }
+
+  /* ===== 쪽지 쓰기 폼 ===== */
+  .sheet h2 { margin: 0 0 4px; font-size: 18px; }
+  .sheet-sub { margin: 0 0 14px; font-size: 12px; color: var(--ink-faint); line-height: 1.5; }
+  .field { margin-bottom: 12px; }
+  .field label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    font-weight: 700;
+    margin-bottom: 5px;
+    color: var(--ink-soft);
+  }
+  .field input, .field textarea {
+    width: 100%;
+    border: 1px solid rgba(74, 58, 36, 0.24);
+    border-radius: 4px;
+    background: rgba(255, 253, 247, 0.85);
+    padding: 10px 11px;
+    font-family: inherit;
+    font-size: 14px;
+    color: var(--ink);
+    outline: none;
+  }
+  .field input:focus, .field textarea:focus { border-color: rgba(61, 49, 35, 0.55); background: #fffdf8; }
+  .field textarea {
+    min-height: 98px;
+    resize: none;
+    font-family: var(--font-pen);
+    font-size: 21px;
+    line-height: 1.35;
+  }
+  .shades { display: flex; gap: 10px; margin-top: 4px; }
+  .shade-pick {
+    width: 30px; height: 30px;
+    border-radius: 3px;
+    border: 2px solid transparent;
+    cursor: pointer;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.16);
+    padding: 0;
+  }
+  .shade-pick.active { border-color: #211b14; transform: scale(1.08); }
+  .shade-pick.s1 { background: var(--paper-1); }
+  .shade-pick.s2 { background: var(--paper-2); }
+  .shade-pick.s3 { background: var(--paper-3); }
+  .shade-pick.s4 { background: var(--paper-4); }
+  .shade-pick.s5 { background: var(--paper-5); }
+
+  .error-msg { min-height: 18px; font-size: 12px; color: var(--danger); margin: 4px 0 10px; white-space: pre-line; }
+
+  .submit-btn {
+    width: 100%;
+    border: none;
+    border-radius: 999px;
+    padding: 12px;
+    background: var(--accent);
+    color: var(--accent-ink);
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .submit-btn:disabled { opacity: 0.55; cursor: default; }
+
+  .mode-note { margin: 10px 0 0; font-size: 11px; color: var(--ink-faint); line-height: 1.5; text-align: center; }
+
+  /* ===== 하단 떠 있는 컨트롤 ===== */
+  .wall-pager {
+    position: fixed;
+    left: 14px;
+    bottom: calc(16px + env(safe-area-inset-bottom));
+    z-index: 45;
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    padding: 4px;
+    border-radius: 999px;
+    background: rgba(34, 26, 16, 0.78);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    box-shadow: 0 6px 18px rgba(20, 14, 6, 0.28);
+  }
+  .pager-btn {
+    border: none;
+    background: transparent;
+    color: #faf5e8;
+    font-size: 14px;
+    font-weight: 700;
+    min-width: 32px;
+    height: 32px;
+    border-radius: 999px;
+    cursor: pointer;
+  }
+  .pager-btn:disabled { opacity: 0.35; cursor: default; }
+  .pager-btn:active:not(:disabled) { background: rgba(255,255,255,0.18); }
+  .pager-label {
+    color: #f3e8c4;
+    font-size: 11.5px;
+    padding: 0 6px;
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .zoom-controls {
+    position: fixed;
+    right: 14px;
+    bottom: calc(16px + env(safe-area-inset-bottom));
+    z-index: 45;
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    padding: 4px;
+    border-radius: 999px;
+    background: rgba(34, 26, 16, 0.78);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    box-shadow: 0 6px 18px rgba(20, 14, 6, 0.28);
+  }
+  .zoom-btn {
+    border: none;
+    background: transparent;
+    color: #faf5e8;
+    font-size: 13px;
+    font-weight: 700;
+    min-width: 34px;
+    height: 32px;
+    padding: 0 8px;
+    border-radius: 999px;
+    cursor: pointer;
+  }
+  .zoom-btn:active { background: rgba(255,255,255,0.18); }
+  .zoom-label {
+    color: #f3e8c4;
+    font-size: 11.5px;
+    min-width: 40px;
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .toast {
+    position: fixed;
+    left: 50%;
+    bottom: calc(70px + env(safe-area-inset-bottom));
+    transform: translateX(-50%) translateY(16px);
+    background: rgba(34, 26, 16, 0.9);
+    color: #faf5e8;
+    font-size: 12.5px;
+    padding: 9px 16px;
+    border-radius: 999px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s ease, transform 0.2s ease;
+    z-index: 120;
+    max-width: calc(100vw - 32px);
+    text-align: center;
+  }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+  @media (max-width: 420px) {
+    .brand h1 { font-size: 17px; }
+    .brand .tagline { font-size: 10.5px; }
+    .brand .status { font-size: 10px; }
+    .add-btn { padding: 7px 11px; font-size: 12.5px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="wall-bg" aria-hidden="true"></div>
+<div class="wall-grain" aria-hidden="true"></div>
+
+<header class="topbar" id="topbar">
+  <div class="top-row">
+    <div class="brand">
+      <div class="brand-line">
+        <h1>받는이: 없음</h1>
+        <span class="tagline">전남친·전여친·짝사랑 익명 담벼락</span>
+      </div>
+      <span class="status" id="statusLabel">체험 모드 · 예시 36장</span>
+    </div>
+    <button class="add-btn" id="openWriteBtn" type="button">+ 쪽지 붙이기</button>
+  </div>
+  <div class="search-row">
+    <div class="search-wrap">
+      <input id="searchInput" type="search" placeholder="날짜·별명·문장 검색 (예: 2023.11.04, 노란우산)" autocomplete="off" aria-label="담벼락 검색">
+      <button class="clear-btn" id="clearSearchBtn" type="button" aria-label="검색 지우기">×</button>
+    </div>
+    <span class="count-pill" id="countLabel">36장</span>
+    <button class="refresh-btn hide" id="refreshBtn" type="button" aria-label="새로 불러오기" title="새로 불러오기">↻</button>
+  </div>
+</header>
+
+<main class="wall-viewport" id="wallViewport">
+  <div class="wall-sizer" id="wallSizer">
+    <div class="wall-canvas" id="wallCanvas"></div>
+  </div>
+</main>
+
+<!-- 쪽지 상세 -->
+<div class="backdrop" id="detailBackdrop" role="dialog" aria-modal="true" aria-labelledby="detailHint">
+  <div class="sheet" id="detailSheet">
+    <button class="sheet-close" id="closeDetailBtn" type="button" aria-label="닫기">×</button>
+    <div class="detail-meta" id="detailMeta"></div>
+    <h2 class="detail-hint" id="detailHint"></h2>
+    <p class="detail-body" id="detailBody" title="눌러서 복사"></p>
+    <div class="detail-actions">
+      <span style="font-size:11px;color:var(--ink-faint)">문장을 눌러 복사</span>
+      <button class="text-btn danger" id="reportBtn" type="button">신고하기</button>
+    </div>
+  </div>
+</div>
+
+<!-- 쪽지 쓰기 -->
+<div class="backdrop" id="writeBackdrop" role="dialog" aria-modal="true" aria-labelledby="writeTitle">
+  <div class="sheet shade-1">
+    <button class="sheet-close" id="closeWriteBtn" type="button" aria-label="닫기">×</button>
+    <h2 id="writeTitle">벽에 쪽지 붙이기</h2>
+    <p class="sheet-sub">실명·전화번호·이메일 대신 둘만 아는 날짜나 별명만!<br>사진은 붙일 수 없고, 글자만 붙어.</p>
+    <form id="writeForm" novalidate>
+      <div class="field">
+        <label for="hintInput"><span>둘만 아는 날짜·애칭</span><span id="hintCount">0/20</span></label>
+        <input id="hintInput" maxlength="20" placeholder="예: 2023.11.04 / 노란우산 / 꼬맹이" autocomplete="off" required>
+      </div>
+      <div class="field">
+        <label for="bodyInput"><span>하고 싶은 말</span><span id="bodyCount">0/160</span></label>
+        <textarea id="bodyInput" maxlength="160" placeholder="그때 못 한 말, 조용히 붙여 두고 가." required></textarea>
+      </div>
+      <div class="field">
+        <label><span>종이 색</span></label>
+        <div class="shades" id="shadePicker">
+          <button type="button" class="shade-pick s1 active" data-shade="1" aria-label="아이보리"></button>
+          <button type="button" class="shade-pick s2" data-shade="2" aria-label="크림"></button>
+          <button type="button" class="shade-pick s3" data-shade="3" aria-label="연버터"></button>
+          <button type="button" class="shade-pick s4" data-shade="4" aria-label="리넨"></button>
+          <button type="button" class="shade-pick s5" data-shade="5" aria-label="화이트"></button>
+        </div>
+      </div>
+      <div class="error-msg" id="errorMsg" role="alert"></div>
+      <button class="submit-btn" id="submitBtn" type="submit">담벼락에 붙이기</button>
+    </form>
+    <p class="mode-note" id="writeModeNote"></p>
+  </div>
+</div>
+
+<div class="wall-pager" aria-label="담벼락 페이지">
+  <button class="pager-btn" id="prevPageBtn" type="button" aria-label="이전 벽">‹</button>
+  <span class="pager-label" id="pageLabel">1 / 3 벽</span>
+  <button class="pager-btn" id="nextPageBtn" type="button" aria-label="다음 벽">›</button>
+</div>
+
+<div class="zoom-controls" aria-label="화면 배율">
+  <button class="zoom-btn" id="zoomOutBtn" type="button" aria-label="축소">−</button>
+  <button class="zoom-btn" id="zoomFitBtn" type="button">전체</button>
+  <span class="zoom-label" id="zoomLabel">100%</span>
+  <button class="zoom-btn" id="zoomInBtn" type="button" aria-label="확대">+</button>
+</div>
+
+<div class="toast" id="toast" role="status"></div>
+
+<noscript>
+  <div style="position:fixed;inset:0;z-index:200;background:#f7f3e8;color:#2b241c;display:flex;align-items:center;justify-content:center;padding:24px;text-align:center;font-family:sans-serif">
+    받는이: 없음 · 이 담벼락을 보려면 브라우저에서 JavaScript를 켜 주세요.
+  </div>
+</noscript>
+
+<!-- =====================================================================
+     Supabase 연결 설정
+     Supabase 대시보드 → Project Settings → API 에서 두 값을 복사해
+     아래 따옴표 안에 붙여넣으면 체험(예시) 모드 → 실제 공용 담벼락으로 바뀝니다.
+     비워 두면 이 기기에만 저장되는 체험 모드로 동작합니다.
+     ===================================================================== -->
+<script>
+  window.MEMORY_WALL_CONFIG = {
+    SUPABASE_URL: "",       // 예: "https://abcdefghijklmn.supabase.co"
+    SUPABASE_ANON_KEY: ""   // 예: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...."
+  };
+</script>
+
+<script>
+(function () {
+  "use strict";
+
+  /* ================= 설정 ================= */
+  var CFG = window.MEMORY_WALL_CONFIG || {};
+  var SUPABASE_URL = String(CFG.SUPABASE_URL || "").trim().replace(/\/+$/, "");
+  var SUPABASE_ANON_KEY = String(CFG.SUPABASE_ANON_KEY || "").trim();
+  var HAS_SUPABASE = (function () {
+    if (!SUPABASE_URL || !SUPABASE_ANON_KEY) return false;
+    try { return new URL(SUPABASE_URL).protocol === "https:"; } catch (e) { return false; }
+  })();
+
+  var STORE_LOCAL_NOTES = "memory_wall_local_v1";
+  var STORE_HIDDEN = "memory_wall_hidden_v1";
+  var STORE_REPORTER = "memory_wall_reporter_v1";
+
+  var MAX_HINT = 20;
+  var MAX_BODY = 160;
+  var REPORTS_TO_HIDE = 3;
+  var PER_PAGE = 12;
+  var WALL_W = 900, WALL_H = 1200;
+  var MIN_SCALE = 0.35, MAX_SCALE = 2.2;
+
+  /* ================= 예시 쪽지 36장 ================= */
+  var SAMPLE_NOTES = [
+    { id: "s1",  shade: 2, size: "md", pin: true,  hint: "2023.11.04", body: "첫눈 오기 전에 가자던 카페, 혼자 지나가다 생각났어. 잘 지내지?" },
+    { id: "s2",  shade: 1, size: "sm", pin: false, hint: "노란우산", body: "빌려준 우산 아직 현관에 있어. 돌려줄 핑계가 없어서 뒀다." },
+    { id: "s3",  shade: 3, size: "lg", pin: true,  hint: "꼬맹이", body: "그때 내가 너무 서툴렀지. 늦었지만 미안해. 편하게 지냈으면." },
+    { id: "s4",  shade: 4, size: "md", tape: true, hint: "목요일 밤 11시", body: "막차 놓치고 한 시간 걸었던 날, 다시 가도 웃을 것 같아." },
+    { id: "s5",  shade: 5, size: "sm", pin: false, hint: "2024.05.12", body: "네가 볼 일은 없겠지만, 그래도 밥 거르지 말고 다녀." },
+    { id: "s6",  shade: 2, size: "md", pin: true,  hint: "민트초코", body: "네가 싫어하던 민트초코, 요즘은 가끔 사 먹는다." },
+    { id: "s7",  shade: 1, size: "md", pin: false, hint: "수요일 산책", body: "마지막 인사 못 하고 돌아선 게 걸려. 이제는 정말 안녕." },
+    { id: "s8",  shade: 3, size: "lg", tape: true, hint: "2022.08.19", body: "여름 바다 사진 아직 못 지웠어. 제일 시원한 장면이었거든." },
+    { id: "s9",  shade: 5, size: "md", pin: false, hint: "바나나우유", body: "편의점 갈 때마다 빨대 두 개 집을 뻔해서 혼자 피식했어." },
+    { id: "s10", shade: 4, size: "sm", pin: true,  hint: "2021.02.14", body: "손 시려웠던 겨울밤, 주머니에 넣어준 핫팩이 아직 기억나." },
+    { id: "s11", shade: 2, size: "md", pin: false, hint: "감자탕집", body: "볶음밥 꼭 두 개 볶자던 사람. 요즘도 잘 먹으러 다녀?" },
+    { id: "s12", shade: 5, size: "lg", pin: false, hint: "2023.06.03", body: "빗소리 들으면서 멍때리던 창가 자리, 이름이 뭐였더라." },
+    { id: "s13", shade: 2, size: "sm", pin: true,  hint: "곰돌이 키링", body: "가방에 달고 다니던 거 떼었다가 다시 서랍 맨 위에 뒀어." },
+    { id: "s14", shade: 1, size: "md", pin: false, hint: "4번 출구", body: "항상 5분 늦게 나오면서도 웃으면서 뛰어오던 네 얼굴." },
+    { id: "s15", shade: 3, size: "md", pin: false, hint: "떡볶이 소울메이트", body: "매운 거 못 먹으면서 꼭 중간맛 시키자던 고집쟁이." },
+    { id: "s16", shade: 4, size: "lg", pin: true,  hint: "2024.01.01", body: "새해 카운트다운 같이 셌는데 다음 해엔 각자 다른 데 있네." },
+    { id: "s17", shade: 5, size: "sm", tape: true, hint: "잠꾸러기", body: "아침마다 알람 열 개 맞춰도 못 일어나던 거 아직도 그래?" },
+    { id: "s18", shade: 2, size: "md", pin: false, hint: "파란 운동화", body: "비 오는 날 젖었다고 징징대던 모습 왜 이렇게 선명하냐." },
+    { id: "s19", shade: 1, size: "md", pin: true,  hint: "2020.10.09", body: "그날 밤 옥상 바람, 네가 빌려준 후드티 냄새." },
+    { id: "s20", shade: 3, size: "sm", pin: false, hint: "멍뭉이", body: "화날 때도 표정 하나도 못 숨기던 게 사실은 좋았어." },
+    { id: "s21", shade: 5, size: "lg", tape: true, hint: "새벽 2시 전화", body: "별일 아닌데도 1시간씩 웃고 떠들던 그때가 가끔 그리워." },
+    { id: "s22", shade: 3, size: "md", pin: false, hint: "2023.09.22", body: "잘 지내냐는 말 한마디가 왜 이렇게 쓰기 어려운지 모르겠다." },
+    { id: "s23", shade: 4, size: "md", pin: true,  hint: "초록 버스", body: "종점까지 같이 앉아서 갔던 여름밤, 노래 제목 뭐였지." },
+    { id: "s24", shade: 5, size: "lg", pin: false, hint: "고마웠어", body: "끝은 아쉬웠지만 함께한 시간만큼은 진짜였다고 생각해." },
+    { id: "s25", shade: 1, size: "sm", pin: false, hint: "달밤 산책", body: "가로등 밑에서 그림자 밟고 놀던 거 나만 기억하는 건 아니겠지." },
+    { id: "s26", shade: 2, size: "md", tape: true, hint: "2022.12.24", body: "케이크 촛불 불기도 전에 네가 웃어서 다 꺼졌잖아." },
+    { id: "s27", shade: 3, size: "md", pin: false, hint: "아메리카노 반샷", body: "쓴 거 싫어하면서 내 잔 뺏어 마시던 버릇." },
+    { id: "s28", shade: 5, size: "lg", pin: true,  hint: "문고리", body: "문 앞에서 몇 분씩 안 떨어지던 그 계단, 아직도 지나간다." },
+    { id: "s29", shade: 4, size: "sm", pin: false, hint: "2024.03.17", body: "그날 내가 먼저 연락했더라면 지금 조금 달랐을까." },
+    { id: "s30", shade: 2, size: "md", pin: false, hint: "빨간 목도리", body: "겨울만 되면 네 목도리 색깔 비슷한 사람 자꾸 보게 돼." },
+    { id: "s31", shade: 1, size: "md", pin: true,  hint: "우리 동네 골목", body: "고양이 세 마리 보러 갔다가 네가 더 신나서 웃던 날." },
+    { id: "s32", shade: 3, size: "sm", pin: false, hint: "작은 별명", body: "이 글 보면 혹시 웃으려나. 그냥 그런 상상 한 번 해 봤어." },
+    { id: "s33", shade: 1, size: "lg", tape: true, hint: "2021.11.11", body: "별거 아닌 기념일마다 손편지 써 주던 너, 진짜 다정했어." },
+    { id: "s34", shade: 2, size: "md", pin: false, hint: "지각쟁이", body: "기다리는 동안 화냈으면서 얼굴 보면 바로 풀렸잖아." },
+    { id: "s35", shade: 4, size: "md", pin: true,  hint: "마지막 편지", body: "다 읽고도 한동안 서랍 맨 안쪽에 접어 뒀었어." },
+    { id: "s36", shade: 5, size: "md", pin: false, hint: "지금 잘 지내?", body: "답장은 필요 없어. 어디서든 아프지 말고 잘 지내면 돼." }
+  ];
+
+  /* ================= 작은 도우미 ================= */
+  function clampInt(v, min, max, fallback) {
+    var n = parseInt(v, 10);
+    if (isNaN(n)) return fallback;
+    return Math.max(min, Math.min(max, n));
+  }
+  function pad2(n) { return (n < 10 ? "0" : "") + n; }
+  function hashStr(s) {
+    var h = 2166136261;
+    for (var i = 0; i < s.length; i++) {
+      h ^= s.charCodeAt(i);
+      h = Math.imul(h, 16777619);
+    }
+    return h >>> 0;
+  }
+  function escapeHtml(s) {
+    return String(s)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
+  function highlight(text, q) {
+    var safe = escapeHtml(text);
+    if (!q) return safe;
+    var re = new RegExp("(" + q.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + ")", "ig");
+    return safe.replace(re, "<mark>$1</mark>");
+  }
+  function longDate(iso) {
+    var d = new Date(iso);
+    if (!iso || isNaN(d.getTime())) return "";
+    return d.getFullYear() + "." + pad2(d.getMonth() + 1) + "." + pad2(d.getDate());
+  }
+  function shortDate(iso) {
+    var d = new Date(iso);
+    if (!iso || isNaN(d.getTime())) return "";
+    return pad2(d.getMonth() + 1) + "." + pad2(d.getDate());
+  }
+  function deriveSize(body) {
+    var n = (body || "").length;
+    if (n > 78) return "lg";
+    if (n > 40) return "md";
+    return "sm";
+  }
+  function hintLenClass(n) { return n > 11 ? " hint-long" : ""; }
+  function bodyLenClass(n) {
+    if (n > 112) return " len-xl";
+    if (n > 64) return " len-long";
+    return "";
+  }
+  function randomId() {
+    if (window.crypto && window.crypto.getRandomValues) {
+      var a = new Uint8Array(12);
+      window.crypto.getRandomValues(a);
+      var s = "";
+      for (var i = 0; i < a.length; i++) s += (a[i] < 16 ? "0" : "") + a[i].toString(16);
+      return s;
+    }
+    return Math.random().toString(36).slice(2) + Date.now().toString(36);
+  }
+
+  /* ================= 저장소 ================= */
+  function storageGet(key, fallback) {
+    try {
+      var v = window.localStorage.getItem(key);
+      return v == null ? fallback : JSON.parse(v);
+    } catch (e) { return fallback; }
+  }
+  function storageSet(key, value) {
+    try { window.localStorage.setItem(key, JSON.stringify(value)); return true; }
+    catch (e) { return false; }
+  }
+
+  var localNotes = storageGet(STORE_LOCAL_NOTES, []);
+  if (!Array.isArray(localNotes)) localNotes = [];
+  var hiddenIds = storageGet(STORE_HIDDEN, []);
+  if (!Array.isArray(hiddenIds)) hiddenIds = [];
+
+  function hideLocally(id) {
+    if (hiddenIds.indexOf(id) === -1) {
+      hiddenIds.push(id);
+      storageSet(STORE_HIDDEN, hiddenIds);
+    }
+  }
+  function reporterToken() {
+    var t = null;
+    try { t = window.localStorage.getItem(STORE_REPORTER); } catch (e) {}
+    if (!t || t.length < 8) {
+      t = "r_" + randomId();
+      try { window.localStorage.setItem(STORE_REPORTER, t); } catch (e) {}
+    }
+    return t;
+  }
+
+  /* ================= 안전장치: 개인정보·연락처·욕설 차단 ================= */
+  var BLOCK_RULES = [
+    { re: /(^|[^0-9])(01[016789]|02|0[3-9][0-9])[-.\s]?\d{3,4}[-.\s]?\d{4}([^0-9]|$)/,
+      msg: "전화번호는 개인정보 보호를 위해 적을 수 없어." },
+    { re: /[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/i,
+      msg: "이메일 주소는 적을 수 없어." },
+    { re: /(^|[^A-Z0-9_])@[A-Z0-9_.]{2,}/i,
+      msg: "SNS 아이디(@…)는 적을 수 없어." },
+    { re: /(카톡|카카오톡|kakao|인스타|인스타그램|instagram|텔레그램|telegram|오픈채팅|위챗|wechat|틱톡|tiktok|트위터|twitter|페이스북|facebook|디스코드|discord)/i,
+      msg: "SNS 아이디·카톡처럼 연락할 수 있는 정보는 적을 수 없어." },
+    { re: /(https?:\/\/|www\.|[A-Z0-9-]+\.(com|net|org|kr|co\.kr|ly|me|io|gg)(?![A-Z0-9]))/i,
+      msg: "링크 주소는 적을 수 없어." },
+    { re: /(씨발|시발|씨팔|시팔|좆같|좋같|병신|개새끼|개년|개놈|씹새|씹년|지랄|닥쳐|꺼져|뒤져|엿먹|빡대가리|돌대가리|미친년|미친놈|일베|메갈|한남충|김치녀|틀딱)/i,
+      msg: "심한 욕설은 담벼락에 붙일 수 없어." }
+  ];
+
+  function validateText(hint, body) {
+    if (!hint) return "둘만 아는 날짜·애칭을 적어 줘.";
+    if (!body) return "하고 싶은 말을 적어 줘.";
+    if (hint.length > MAX_HINT) return "날짜·애칭은 " + MAX_HINT + "자까지 쓸 수 있어.";
+    if (body.length > MAX_BODY) return "하고 싶은 말은 " + MAX_BODY + "자까지 쓸 수 있어.";
+    var text = hint + "\n" + body;
+    for (var i = 0; i < BLOCK_RULES.length; i++) {
+      if (BLOCK_RULES[i].re.test(text)) return BLOCK_RULES[i].msg;
+    }
+    return "";
+  }
+
+  /* ================= Supabase REST (SDK 없이 fetch) ================= */
+  function fetchWithTimeout(url, options, ms) {
+    return new Promise(function (resolve, reject) {
+      var ctrl = (typeof AbortController !== "undefined") ? new AbortController() : null;
+      var timer = setTimeout(function () {
+        if (ctrl) { try { ctrl.abort(); } catch (e) {} }
+        reject(new Error("timeout"));
+      }, ms || 12000);
+      var opts = options || {};
+      if (ctrl) opts.signal = ctrl.signal;
+      fetch(url, opts).then(
+        function (res) { clearTimeout(timer); resolve(res); },
+        function (err) { clearTimeout(timer); reject(err); }
+      );
+    });
+  }
+  function sbHeaders(extra) {
+    var h = {
+      "apikey": SUPABASE_ANON_KEY,
+      "Authorization": "Bearer " + SUPABASE_ANON_KEY,
+      "Accept": "application/json"
+    };
+    if (extra) {
+      for (var k in extra) {
+        if (Object.prototype.hasOwnProperty.call(extra, k)) h[k] = extra[k];
+      }
+    }
+    return h;
+  }
+  function pickSbError(txt, status) {
+    var msg = "";
+    try {
+      var j = JSON.parse(txt);
+      msg = String((j.message || "") + " " + (j.details || "") + " " + (j.hint || ""));
+    } catch (e) { msg = String(txt || ""); }
+    if (/mw_block:phone/.test(msg)) return BLOCK_RULES[0].msg;
+    if (/mw_block:email/.test(msg)) return BLOCK_RULES[1].msg;
+    if (/mw_block:handle/.test(msg)) return BLOCK_RULES[3].msg;
+    if (/mw_block:url/.test(msg)) return BLOCK_RULES[4].msg;
+    if (/mw_block:profanity/.test(msg)) return BLOCK_RULES[5].msg;
+    if (/mw_length/.test(msg)) return "길이 제한을 넘었어. 날짜·애칭 20자, 할 말 160자까지야.";
+    if (/row-level security|permission denied|not allowed/i.test(msg)) {
+      return "지금은 담벼락에 붙일 수 없어. (Supabase 권한 설정을 확인해 주세요)";
+    }
+    return "쪽지를 붙이지 못했어. 잠시 후 다시 시도해 줘. (" + status + ")";
+  }
+
+  var dbNotes = [];       // Supabase에서 불러온 실제 쪽지 (최신순)
+  var dbState = HAS_SUPABASE ? "loading" : "demo"; // loading | ok | error | demo
+  var freshId = null;     // 방금 붙인 쪽지 id(이번 세션에서만 강조)
+  var lastFetchAt = 0;
+
+  function loadDbNotes(silent) {
+    if (!HAS_SUPABASE) return;
+    if (!silent) { dbState = "loading"; updateStatus(); refreshBtn.classList.add("spin"); }
+    var url = SUPABASE_URL + "/rest/v1/notes?select=id,hint,body,shade,size,pin,tape,created_at" +
+      "&is_hidden=eq.false&order=created_at.desc&limit=300";
+    fetchWithTimeout(url, { headers: sbHeaders() }, 12000)
+      .then(function (res) {
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        return res.json();
+      })
+      .then(function (rows) {
+        var arr = Array.isArray(rows) ? rows : [];
+        var before = dbNotes.map(function (r) { return r.id; }).join(",");
+        var after = arr.map(function (r) { return r.id; }).join(",");
+        dbNotes = arr;
+        dbState = "ok";
+        lastFetchAt = Date.now();
+        refreshBtn.classList.remove("spin");
+        if (before !== after || !silent) render();
+        else updateStatus();
+      })
+      .catch(function () {
+        refreshBtn.classList.remove("spin");
+        if (dbState !== "ok") dbState = "error";
+        updateStatus();
+        if (!silent) showToast("담벼락을 불러오지 못했어. 잠시 후 ↻를 눌러 봐.");
+      });
+  }
+
+  /* ================= 상태 표시 ================= */
+  function levelNoteCount() {
+    if (HAS_SUPABASE) {
+      return dbNotes.filter(function (n) { return hiddenIds.indexOf(n.id) === -1; }).length;
+    }
+    return localNotes.filter(function (n) { return hiddenIds.indexOf(n.id) === -1; }).length;
+  }
+  function updateStatus() {
+    if (!HAS_SUPABASE) {
+      var locals = levelNoteCount();
+      statusLabel.textContent = "체험 모드 · 예시 36장" + (locals ? " · 내 쪽지 " + locals + "장" : "");
+      return;
+    }
+    if (dbState === "loading") { statusLabel.textContent = "담벼락 불러오는 중…"; return; }
+    if (dbState === "error") { statusLabel.textContent = "연결 지연 · 예시만 보이는 중"; return; }
+    statusLabel.textContent = "익명 담벼락 · 실제 쪽지 " + levelNoteCount() + "장";
+  }
+
+  /* ================= DOM ================= */
+  var topbar = document.getElementById("topbar");
+  var wallViewport = document.getElementById("wallViewport");
+  var wallSizer = document.getElementById("wallSizer");
+  var wallCanvas = document.getElementById("wallCanvas");
+  var statusLabel = document.getElementById("statusLabel");
+  var searchInput = document.getElementById("searchInput");
+  var clearSearchBtn = document.getElementById("clearSearchBtn");
+  var countLabel = document.getElementById("countLabel");
+  var refreshBtn = document.getElementById("refreshBtn");
+  var detailBackdrop = document.getElementById("detailBackdrop");
+  var detailSheet = document.getElementById("detailSheet");
+  var detailMeta = document.getElementById("detailMeta");
+  var detailHint = document.getElementById("detailHint");
+  var detailBody = document.getElementById("detailBody");
+  var reportBtn = document.getElementById("reportBtn");
+  var writeBackdrop = document.getElementById("writeBackdrop");
+  var writeForm = document.getElementById("writeForm");
+  var hintInput = document.getElementById("hintInput");
+  var bodyInput = document.getElementById("bodyInput");
+  var hintCount = document.getElementById("hintCount");
+  var bodyCount = document.getElementById("bodyCount");
+  var errorMsg = document.getElementById("errorMsg");
+  var submitBtn = document.getElementById("submitBtn");
+  var writeModeNote = document.getElementById("writeModeNote");
+  var toastEl = document.getElementById("toast");
+  var prevPageBtn = document.getElementById("prevPageBtn");
+  var nextPageBtn = document.getElementById("nextPageBtn");
+  var pageLabel = document.getElementById("pageLabel");
+  var zoomLabel = document.getElementById("zoomLabel");
+
+  /* ================= 쪽지 데이터 합치기 ================= */
+  function getAllNotes() {
+    var live;
+    if (HAS_SUPABASE) {
+      live = dbNotes.map(function (row) {
+        return {
+          id: row.id,
+          hint: row.hint,
+          body: row.body,
+          shade: clampInt(row.shade, 1, 5, 1),
+          size: (row.size === "sm" || row.size === "md" || row.size === "lg") ? row.size : deriveSize(row.body || ""),
+          pin: !!row.pin,
+          tape: !!row.tape,
+          created_at: row.created_at,
+          isSample: false, isLocal: false, isDb: true
+        };
+      });
+    } else {
+      live = localNotes.slice().reverse().map(function (n) {
+        return {
+          id: n.id,
+          hint: n.hint,
+          body: n.body,
+          shade: clampInt(n.shade, 1, 5, 1),
+          size: (n.size === "sm" || n.size === "md" || n.size === "lg") ? n.size : deriveSize(n.body || ""),
+          pin: !!n.pin,
+          tape: !!n.tape,
+          created_at: n.created_at,
+          isSample: false, isLocal: true, isDb: false
+        };
+      });
+    }
+    var samples = SAMPLE_NOTES.map(function (s) {
+      return {
+        id: s.id, hint: s.hint, body: s.body, shade: s.shade, size: s.size,
+        pin: !!s.pin, tape: !!s.tape, created_at: null,
+        isSample: true, isLocal: false, isDb: false
+      };
+    });
+    return live.concat(samples).filter(function (n) {
+      return hiddenIds.indexOf(n.id) === -1;
+    }).map(function (n) {
+      n.isFresh = (freshId !== null && n.id === freshId);
+      return n;
+    });
+  }
+
+  /* ================= 담벼락 배치 (12장 = 한 벽) ================= */
+  var SLOT_X = [22, 306, 590];
+  var SLOT_Y = [16, 298, 578, 858];
+  var SLOT_ROT = [-4.2, 2.9, -2.6, 3.6, -1.9, 4.1, -3.1, 2.3, -3.7, 2.0, 4.3, -2.4];
+  var SHAPE_PATTERN = ["letter", "note", "card", "note", "strip", "note", "torn", "note", "letter", "note", "card", "note"];
+
+  function slotFor(i) {
+    var s = i % PER_PAGE;
+    return {
+      x: SLOT_X[s % 3],
+      y: SLOT_Y[Math.floor(s / 3)],
+      rot: SLOT_ROT[s]
+    };
+  }
+
+  var wallPage = 0;
+  var searchPage = 0;
+
+  function render() {
+    var q = searchInput.value.trim().toLowerCase();
+    clearSearchBtn.classList.toggle("show", q.length > 0);
+
+    var all = getAllNotes();
+    var matched = q ? all.filter(function (n) {
+      return (n.hint + " " + n.body).toLowerCase().indexOf(q) !== -1;
+    }) : all;
+
+    var totalPages = Math.max(1, Math.ceil(matched.length / PER_PAGE));
+    if (!q) totalPages = Math.max(3, totalPages);
+
+    var viewPage = q ? searchPage : wallPage;
+    if (viewPage >= totalPages) viewPage = totalPages - 1;
+    if (viewPage < 0) viewPage = 0;
+    if (q) searchPage = viewPage; else wallPage = viewPage;
+
+    var pageNotes = matched.slice(viewPage * PER_PAGE, viewPage * PER_PAGE + PER_PAGE);
+
+    var old = wallCanvas.querySelectorAll(".note");
+    for (var k = 0; k < old.length; k++) old[k].remove();
+
+    var frag = document.createDocumentFragment();
+    pageNotes.forEach(function (n, i) {
+      var slot = slotFor(i);
+      var h = hashStr(String(n.id));
+      var jx = (h % 13) - 6;
+      var jy = ((h >>> 4) % 11) - 5;
+      var jr = (((h >>> 8) % 7) - 3) * 0.4;
+      var shape = SHAPE_PATTERN[i % SHAPE_PATTERN.length];
+      var sealed = n.isSample && !q && (i % 4 === 2);
+
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.setAttribute("aria-label", n.hint + " · 쪽지 열어 보기");
+      btn.className = "note shade-" + n.shade + " size-" + n.size + " shape-" + shape +
+        (n.pin ? " pin" : "") + (n.tape ? " tape" : "");
+      btn.style.left = (slot.x + jx) + "px";
+      btn.style.top = (slot.y + jy) + "px";
+      btn.style.setProperty("--rot", (slot.rot + jr).toFixed(1) + "deg");
+      btn.style.zIndex = n.isFresh ? 24 : (6 + ((i * 5) % 11));
+
+      var footLeft = n.isSample ? "예시" : (n.isFresh ? "방금 붙임" : (n.isLocal ? "내가 붙임" : "익명"));
+      var footRight = sealed ? "봉인" : (n.isSample ? "" : shortDate(n.created_at));
+
+      btn.innerHTML =
+        (n.pin ? '<span class="pin-dot"></span>' : '') +
+        '<div class="note-hint' + hintLenClass(n.hint.length) + '">' + highlight(n.hint, q) + '</div>' +
+        '<div class="note-body' + bodyLenClass(n.body.length) + (sealed ? ' is-sealed' : '') + '">' +
+          (sealed ? '눌러서 읽어보기 ›' : highlight(n.body, q)) +
+        '</div>' +
+        '<div class="note-foot"><span>' + footLeft + '</span><span>' + footRight + '</span></div>';
+
+      btn.addEventListener("click", function () { openDetail(n); });
+      frag.appendChild(btn);
+    });
+    wallCanvas.appendChild(frag);
+
+    countLabel.textContent = q ? (matched.length + "장 찾음") : (all.length + "장");
+    pageLabel.textContent = q
+      ? ("검색 " + (viewPage + 1) + " / " + totalPages)
+      : ((viewPage + 1) + " / " + totalPages + " 벽");
+    prevPageBtn.disabled = viewPage <= 0;
+    nextPageBtn.disabled = viewPage >= totalPages - 1;
+
+    updateStatus();
+  }
+
+  /* ================= 토스트 ================= */
+  function showToast(msg) {
+    toastEl.textContent = msg;
+    toastEl.classList.add("show");
+    clearTimeout(showToast._t);
+    showToast._t = setTimeout(function () { toastEl.classList.remove("show"); }, 2400);
+  }
+
+  /* ================= 상세 모달 ================= */
+  var activeNote = null;
+  var reportPending = false;
+  var reportTimer = null;
+
+  function resetReportBtn() {
+    reportPending = false;
+    clearTimeout(reportTimer);
+    if (activeNote) {
+      reportBtn.textContent = (activeNote.isSample || activeNote.isLocal) ? "이 기기에서 숨기기" : "신고하기";
+    }
+  }
+
+  function openDetail(n) {
+    activeNote = n;
+    resetReportBtn();
+    detailSheet.className = "sheet shade-" + n.shade;
+    if (n.isSample) detailMeta.textContent = "예시 사연 · 실제 게시물 아님";
+    else if (n.isLocal) detailMeta.textContent = "내가 붙인 쪽지 · 이 기기에만 저장";
+    else detailMeta.textContent = "익명 쪽지 · " + longDate(n.created_at);
+    detailHint.textContent = n.hint;
+    detailBody.textContent = n.body;
+    detailBackdrop.classList.add("open");
+  }
+
+  function closeDetail() {
+    detailBackdrop.classList.remove("open");
+    activeNote = null;
+    reportPending = false;
+    clearTimeout(reportTimer);
+  }
+
+  document.getElementById("closeDetailBtn").addEventListener("click", closeDetail);
+  detailBackdrop.addEventListener("click", function (e) { if (e.target === detailBackdrop) closeDetail(); });
+
+  detailBody.addEventListener("click", function () {
+    if (!activeNote) return;
+    var text = activeNote.hint + "\n" + activeNote.body;
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(
+        function () { showToast("쪽지 내용을 복사했어."); },
+        function () { showToast("복사가 안 됐어. 길게 눌러 직접 복사해 줘."); }
+      );
+    } else {
+      showToast("길게 눌러 직접 복사해 줘.");
+    }
+  });
+
+  reportBtn.addEventListener("click", function () {
+    if (!activeNote) return;
+    var n = activeNote;
+
+    // 예시·체험 모드 쪽지는 이 기기에서만 숨김
+    if (n.isSample || n.isLocal || !HAS_SUPABASE) {
+      hideLocally(n.id);
+      closeDetail();
+      render();
+      showToast(n.isSample ? "이 기기에서 그 예시 쪽지를 숨겼어." : "이 기기에서 쪽지를 숨겼어.");
+      return;
+    }
+
+    if (!reportPending) {
+      reportPending = true;
+      reportBtn.textContent = "한 번 더 누르면 신고·숨김";
+      clearTimeout(reportTimer);
+      reportTimer = setTimeout(resetReportBtn, 3500);
+      return;
+    }
+
+    resetReportBtn();
+    hideLocally(n.id);
+    closeDetail();
+    render();
+    sendReport(n.id);
+  });
+
+  function sendReport(noteId) {
+    if (!HAS_SUPABASE) { showToast("이 기기에서 숨겼어."); return; }
+    showToast("신고를 보내는 중…");
+    fetchWithTimeout(SUPABASE_URL + "/rest/v1/rpc/report_note", {
+      method: "POST",
+      headers: sbHeaders({ "Content-Type": "application/json" }),
+      body: JSON.stringify({ note_id: noteId, reporter_token: reporterToken() })
+    }, 10000).then(function (res) {
+      return res.json();
+    }).then(function (data) {
+      if (data && data.ok) {
+        if (data.is_hidden) showToast("신고가 누적되어 담벼락에서 내려갔어.");
+        else if (data.already_reported) showToast("이미 신고한 쪽지야. 이 기기에서 숨겼어.");
+        else showToast("신고 접수! " + REPORTS_TO_HIDE + "번 신고되면 자동으로 내려가.");
+      } else {
+        showToast("이 기기에서 숨겼어.");
+      }
+    }).catch(function () {
+      showToast("이 기기에서 숨겼어. (신고 전송은 실패했어)");
+    });
+  }
+
+  /* ================= 쪽지 쓰기 ================= */
+  var selectedShade = 1;
+
+  function syncShadePicker() {
+    var picks = document.querySelectorAll(".shade-pick");
+    for (var i = 0; i < picks.length; i++) {
+      picks[i].classList.toggle("active", Number(picks[i].dataset.shade) === selectedShade);
+    }
+  }
+  function setSubmitting(on) {
+    submitBtn.disabled = !!on;
+    submitBtn.textContent = on ? "붙이는 중…" : "담벼락에 붙이기";
+  }
+  function openWrite() {
+    errorMsg.textContent = "";
+    writeModeNote.textContent = HAS_SUPABASE
+      ? "익명으로 누구나 볼 수 있게 붙어. 3명이 신고하면 자동으로 내려가."
+      : "지금은 체험 모드 — 붙인 쪽지는 이 기기에만 저장돼.";
+    writeBackdrop.classList.add("open");
+    setTimeout(function () { try { hintInput.focus(); } catch (e) {} }, 120);
+  }
+  function closeWrite() { writeBackdrop.classList.remove("open"); }
+
+  document.getElementById("openWriteBtn").addEventListener("click", openWrite);
+  document.getElementById("closeWriteBtn").addEventListener("click", closeWrite);
+  writeBackdrop.addEventListener("click", function (e) { if (e.target === writeBackdrop) closeWrite(); });
+
+  hintInput.addEventListener("input", function () { hintCount.textContent = hintInput.value.length + "/" + MAX_HINT; });
+  bodyInput.addEventListener("input", function () { bodyCount.textContent = bodyInput.value.length + "/" + MAX_BODY; });
+
+  Array.prototype.forEach.call(document.querySelectorAll(".shade-pick"), function (btn) {
+    btn.addEventListener("click", function () {
+      selectedShade = Number(btn.dataset.shade) || 1;
+      syncShadePicker();
+    });
+  });
+
+  function finishSubmitSuccess(msg) {
+    hintInput.value = "";
+    bodyInput.value = "";
+    hintCount.textContent = "0/" + MAX_HINT;
+    bodyCount.textContent = "0/" + MAX_BODY;
+    selectedShade = 1;
+    syncShadePicker();
+    setSubmitting(false);
+    closeWrite();
+    searchInput.value = "";
+    clearSearchBtn.classList.remove("show");
+    searchPage = 0;
+    wallPage = 0;
+    render();
+    wallViewport.scrollTo({ left: 0, top: 0, behavior: "smooth" });
+    showToast(msg);
+  }
+
+  writeForm.addEventListener("submit", function (e) {
+    e.preventDefault();
+    if (submitBtn.disabled) return;
+
+    var h = hintInput.value.trim().replace(/\s+/g, " ");
+    var b = bodyInput.value.trim();
+
+    var err = validateText(h, b);
+    if (err) { errorMsg.textContent = err; return; }
+    errorMsg.textContent = "";
+
+    var shape = {
+      hint: h,
+      body: b,
+      shade: selectedShade,
+      size: deriveSize(b),
+      pin: Math.random() > 0.45,
+      tape: Math.random() > 0.75
+    };
+
+    setSubmitting(true);
+
+    /* --- 체험 모드: 이 기기(localStorage)에만 저장 --- */
+    if (!HAS_SUPABASE) {
+      var newNote = {
+        id: "l_" + randomId(),
+        hint: shape.hint,
+        body: shape.body,
+        shade: shape.shade,
+        size: shape.size,
+        pin: shape.pin,
+        tape: shape.tape,
+        created_at: new Date().toISOString()
+      };
+      localNotes.push(newNote);
+      if (!storageSet(STORE_LOCAL_NOTES, localNotes)) {
+        localNotes.pop();
+        setSubmitting(false);
+        errorMsg.textContent = "저장 공간이 꽉 찼어. 숨긴 쪽지나 오래된 쪽지를 정리해 줘.";
+        return;
+      }
+      freshId = newNote.id;
+      finishSubmitSuccess("담벼락에 붙였어! (체험 모드 · 이 기기에만 저장)");
+      return;
+    }
+
+    /* --- 공용 DB: Supabase에 저장 --- */
+    var url = SUPABASE_URL + "/rest/v1/notes?select=id,hint,body,shade,size,pin,tape,created_at";
+    fetchWithTimeout(url, {
+      method: "POST",
+      headers: sbHeaders({
+        "Content-Type": "application/json",
+        "Prefer": "return=representation"
+      }),
+      body: JSON.stringify(shape)
+    }, 12000).then(function (res) {
+      if (!res.ok) {
+        return res.text().then(function (txt) { throw new Error(pickSbError(txt, res.status)); });
+      }
+      return res.json();
+    }).then(function (rows) {
+      var row = rows && rows[0];
+      if (!row) throw new Error("쪽지를 저장했는지 확인하지 못했어. 새로고침해서 확인해 줘.");
+      dbNotes.unshift(row);
+      freshId = row.id;
+      finishSubmitSuccess("담벼락에 붙였어! 누구나 볼 수 있어.");
+    }).catch(function (ex) {
+      setSubmitting(false);
+      errorMsg.textContent = (ex && ex.message) ? ex.message : "쪽지를 붙이지 못했어. 잠시 후 다시 시도해 줘.";
+    });
+  });
+
+  /* ================= 검색 ================= */
+  searchInput.addEventListener("input", function () {
+    searchPage = 0;
+    render();
+    wallViewport.scrollTo({ left: 0, top: 0, behavior: "auto" });
+  });
+  clearSearchBtn.addEventListener("click", function () {
+    searchInput.value = "";
+    render();
+    wallViewport.scrollTo({ left: 0, top: 0, behavior: "auto" });
+    searchInput.focus();
+  });
+
+  /* ================= 페이지 넘기기 ================= */
+  function onPager(delta) {
+    var q = searchInput.value.trim();
+    if (q) searchPage = Math.max(0, searchPage + delta);
+    else wallPage = Math.max(0, wallPage + delta);
+    render();
+    wallViewport.scrollTo({ left: 0, top: 0, behavior: "smooth" });
+    if (!q) showToast((wallPage + 1) + "번 벽으로 넘겼어");
+  }
+  prevPageBtn.addEventListener("click", function () { onPager(-1); });
+  nextPageBtn.addEventListener("click", function () { onPager(1); });
+
+  /* ================= 화면 배율 (핀치 줌 + 전체 맞춤) ================= */
+  var scale = 1;
+  var autoFit = true;
+
+  function syncTopbar() {
+    var h = topbar.offsetHeight;
+    if (h > 0) wallViewport.style.paddingTop = h + "px";
+  }
+
+  function computeFit() {
+    var vw = Math.max(200, wallViewport.clientWidth);
+    var padTop = parseFloat(window.getComputedStyle(wallViewport).paddingTop) || 0;
+    var vh = Math.max(200, wallViewport.clientHeight - padTop);
+    return Math.min(vw / WALL_W, vh / WALL_H, 1);
+  }
+
+  function applyScale(next, ax, ay) {
+    next = Math.max(MIN_SCALE, Math.min(MAX_SCALE, next));
+
+    var vr = wallViewport.getBoundingClientRect();
+    if (ax == null) { ax = vr.left + vr.width / 2; ay = vr.top + vr.height / 2; }
+
+    // 배율 바꾸기 전에, 기준점 아래에 있던 담벼락 위 좌표
+    var sr = wallSizer.getBoundingClientRect();
+    var worldX = (ax - sr.left) / scale;
+    var worldY = (ay - sr.top) / scale;
+
+    scale = next;
+    wallCanvas.style.transform = "scale(" + scale.toFixed(4) + ")";
+    wallSizer.style.width = Math.round(WALL_W * scale) + "px";
+    wallSizer.style.height = Math.round(WALL_H * scale) + "px";
+    zoomLabel.textContent = Math.round(scale * 100) + "%";
+
+    // 같은 지점이 기준점 아래 그대로 오도록 스크롤 보정
+    var sr2 = wallSizer.getBoundingClientRect();
+    var dx = ax - (sr2.left + worldX * scale);
+    var dy = ay - (sr2.top + worldY * scale);
+    wallViewport.scrollLeft = Math.max(0, wallViewport.scrollLeft - dx);
+    wallViewport.scrollTop = Math.max(0, wallViewport.scrollTop - dy);
+  }
+
+  function fitWall() {
+    autoFit = true;
+    applyScale(computeFit());
+    wallViewport.scrollTo({ left: 0, top: 0, behavior: "auto" });
+  }
+
+  document.getElementById("zoomInBtn").addEventListener("click", function () {
+    autoFit = false;
+    applyScale(scale * 1.25);
+  });
+  document.getElementById("zoomOutBtn").addEventListener("click", function () {
+    autoFit = false;
+    applyScale(scale / 1.25);
+  });
+  document.getElementById("zoomFitBtn").addEventListener("click", fitWall);
+
+  wallViewport.addEventListener("dblclick", function (e) {
+    if (e.target && e.target.closest && e.target.closest(".note")) return;
+    if (scale < 0.99) { autoFit = false; applyScale(1.25, e.clientX, e.clientY); }
+    else fitWall();
+  });
+
+  // 두 손가락 핀치 줌
+  var pinchStartDist = 0, pinchStartScale = 1;
+  function touchDist(t) {
+    var dx = t[0].clientX - t[1].clientX;
+    var dy = t[0].clientY - t[1].clientY;
+    return Math.sqrt(dx * dx + dy * dy);
+  }
+  wallViewport.addEventListener("touchstart", function (e) {
+    if (e.touches.length === 2) {
+      pinchStartDist = touchDist(e.touches);
+      pinchStartScale = scale;
+      autoFit = false;
+    }
+  }, { passive: true });
+  wallViewport.addEventListener("touchmove", function (e) {
+    if (e.touches.length === 2 && pinchStartDist > 0) {
+      e.preventDefault();
+      var ratio = touchDist(e.touches) / pinchStartDist;
+      var cx = (e.touches[0].clientX + e.touches[1].clientX) / 2;
+      var cy = (e.touches[0].clientY + e.touches[1].clientY) / 2;
+      applyScale(pinchStartScale * ratio, cx, cy);
+    }
+  }, { passive: false });
+  wallViewport.addEventListener("touchend", function () { pinchStartDist = 0; }, { passive: true });
+
+  /* ================= 새로고침 / 자동 갱신 ================= */
+  refreshBtn.addEventListener("click", function () {
+    loadDbNotes(false);
+    showToast("담벼락을 새로 불러오는 중…");
+  });
+
+  setInterval(function () {
+    if (!HAS_SUPABASE) return;
+    if (document.visibilityState !== "visible") return;
+    if (Date.now() - lastFetchAt < 40000) return;
+    loadDbNotes(true);
+  }, 45000);
+
+  document.addEventListener("visibilitychange", function () {
+    if (!HAS_SUPABASE) return;
+    if (document.visibilityState === "visible" && Date.now() - lastFetchAt > 15000) loadDbNotes(true);
+  });
+
+  /* ================= 키보드 ================= */
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape") {
+      if (detailBackdrop.classList.contains("open")) closeDetail();
+      if (writeBackdrop.classList.contains("open")) closeWrite();
+    }
+  });
+
+  /* ================= 창 크기 변경 ================= */
+  var resizeTimer = null;
+  function onResize() {
+    syncTopbar();
+    if (autoFit) {
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(fitWall, 60);
+    }
+  }
+  window.addEventListener("resize", onResize);
+  window.addEventListener("orientationchange", onResize);
+
+  /* ================= 시작 ================= */
+  syncTopbar();
+  if (HAS_SUPABASE) refreshBtn.classList.remove("hide");
+  render();
+  fitWall();
+
+  if (HAS_SUPABASE) loadDbNotes(false);
+
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(function () {
+      syncTopbar();
+      if (autoFit) fitWall();
+    });
+  }
+})();
+</script>
+</body>
+</html>
