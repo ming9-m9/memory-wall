@@ -81,6 +81,7 @@ git push
 memory-wall-web/  (= GitHub 저장소 memory-wall)
 ├── index.html            앱 전체 (HTML + CSS + JS 한 파일, 빌드 필요 없음)
 ├── wall-bg.jpg           햇살 드는 회벽 배경 사진
+├── paper-1.png ~ paper-5.png   쪽지 종이 5색 (300×300 실제 PNG, 종이 결·사선 햇살 명암 포함)
 ├── favicon.svg           탭 아이콘
 ├── config.example.js     Supabase 두 값 예시 (index.html에 붙여넣는 형식 참고용)
 ├── supabase/
@@ -105,6 +106,7 @@ memory-wall-web/  (= GitHub 저장소 memory-wall)
 - **문구·예시 쪽지**: `index.html`의 `SAMPLE_NOTES` 배열(36장)과 `<title>`, `<meta>` 부분.
 - **검색·신고 차단 규칙**: `index.html`의 `BLOCK_RULES`와 `supabase/schema.sql`의 `mw_block_reason()` 둘 다 수정해야 똑같이 동작해요. (클라이언트는 친절한 안내용, DB가 최종 방어선)
 - **쪽지 개수·쪽 나누기**: `PAGE_SIZE` = **30** (한 벽에 30장). 쪽지가 30장을 넘으면 다음 벽이 자동으로 생기고 하단 `‹ 1 / N 벽 ›` 로 넘겨 볼 수 있어요. 배치는 `GRID_COLS / GRID_ROWS / COL_STEP / ROW_STEP`(5열×6행)과 `pageSlots()` 함수.
+- **종이 색·질감**: `paper-1.png`(아이보리) ~ `paper-5.png`(화이트) 파일 자체를 바꾸면 돼요. 쪽지·상세창 배경은 투명이고 `<img class="note-paper-img">` / `<img class="sheet-paper-img">`로 그 위에 깔려요. (안드로이드 강제 다크 모드가 CSS 배경색·그라디언트는 뒤집지만, 실제 사진 `<img>`는 건드리지 않아서 종이색이 그대로 유지돼요.)
 - **예시 쪽지 수**: `SAMPLE_NOTES` 배열. 지금은 36장이라 1벽 30장 + 2벽 6장이에요. 30장으로 딱 맞추고 싶으면 배열 끝에서 6개를 지우면 1벽으로 깔끔하게 끝나요.
 
 ## 다른 곳에 배포하기 (Vercel)
