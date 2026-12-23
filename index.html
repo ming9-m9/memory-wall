@@ -293,7 +293,7 @@
       1px 2px 3px rgba(28, 19, 8, 0.18);
     transform: rotate(var(--rot, 0deg));
     transform-origin: 50% 8%;
-    transition: transform 0.24s cubic-bezier(.22,.8,.32,1), box-shadow 0.24s ease, opacity 0.2s ease, filter 0.2s ease;
+    transition: transform 0.2s cubic-bezier(.22,.8,.32,1), box-shadow 0.2s ease, opacity 0.2s ease, filter 0.2s ease;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
@@ -354,13 +354,21 @@
     border: 1px solid rgba(90, 72, 44, 0.22);
   }
 
-  .note:hover,
+  /* 살짝 들었다가 벽에 착 붙는 반응 (0.2초, 반복 없음) */
+  .note:hover {
+    z-index: 28 !important;
+    transform: translateY(-5px) rotate(0deg) scale(1.06);
+    box-shadow:
+      0 16px 28px -8px rgba(40, 28, 12, 0.36),
+      0 5px 11px -2px rgba(40, 28, 12, 0.18);
+  }
   .note:active {
     z-index: 28 !important;
-    transform: rotate(0deg) scale(1.07);
+    transform: translateY(-1px) rotate(0deg) scale(1.03);
     box-shadow:
-      0 14px 26px -8px rgba(40, 28, 12, 0.34),
-      0 4px 10px -2px rgba(40, 28, 12, 0.18);
+      0 4px 10px -4px rgba(40, 28, 12, 0.30),
+      0 1px 3px rgba(40, 28, 12, 0.16);
+    transition-duration: 0.12s;
   }
   .note:focus-visible { outline: 2px solid #2f261b; outline-offset: 3px; }
 
@@ -472,6 +480,11 @@
     padding: 18px;
   }
   .backdrop.open { display: flex; }
+  .backdrop.open .sheet { animation: sheet-pop 0.2s cubic-bezier(.2,.85,.3,1) both; }
+  @keyframes sheet-pop {
+    from { opacity: 0; transform: translateY(8px) scale(0.94); }
+    to   { opacity: 1; transform: translateY(0) scale(1); }
+  }
 
   .sheet {
     width: 100%;
@@ -746,6 +759,16 @@
     .brand .status { font-size: 10px; }
     .add-btn { padding: 7px 11px; font-size: 12.5px; }
   }
+
+  @media (prefers-reduced-motion: reduce) {
+    .note,
+    .note:hover,
+    .note:active,
+    .backdrop.open .sheet {
+      transition: none !important;
+      animation: none !important;
+    }
+  }
 </style>
 </head>
 <body>
@@ -861,8 +884,8 @@
      ===================================================================== -->
 <script>
   window.MEMORY_WALL_CONFIG = {
-    SUPABASE_URL: "",       // 예: "https://abcdefghijklmn.supabase.co"
-    SUPABASE_ANON_KEY: ""   // 예: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...."
+    SUPABASE_URL: "https://zfpqrgdibvqjorxkgoeb.supabase.co",  // Supabase 프로젝트 URL (Northeast Asia · Seoul)
+    SUPABASE_ANON_KEY: "sb_publishable_B47QtxvoDkooMYDQO60sJw_T_V5Zz4i"  // 공개용 publishable key (anon 권한, RLS 적용)
   };
 </script>
 
