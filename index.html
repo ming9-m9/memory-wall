@@ -247,9 +247,9 @@
   /* ===== 종이 쪽지 (콜라주 실루엣) ===== */
   .note {
     position: absolute;
-    width: 282px;
-    min-height: 226px;
-    padding: 22px 18px 18px;
+    width: 168px;
+    min-height: 150px;
+    padding: 16px 12px 11px;
     border: none;
     text-align: left;
     color: #211a12;
@@ -278,7 +278,7 @@
     content: "";
     position: absolute;
     top: 0; left: 0; right: 0;
-    height: 22px;
+    height: 14px;
     background: linear-gradient(180deg, rgba(255,253,245,0.5), rgba(0,0,0,0.025));
     pointer-events: none;
   }
@@ -286,7 +286,7 @@
     content: "";
     position: absolute;
     right: -1px; bottom: -1px;
-    width: 34px; height: 22px;
+    width: 24px; height: 16px;
     background: linear-gradient(148deg, transparent 42%, rgba(28, 19, 8, 0.14) 74%, rgba(255,255,255,0.35) 100%);
     filter: blur(0.4px);
     transform: skewX(-6deg);
@@ -299,47 +299,48 @@
   .note.shade-4 { background-color: var(--paper-4); }
   .note.shade-5 { background-color: var(--paper-5); }
 
-  /* 기본 모양: 크기 변형 */
-  .note.shape-note { width: 282px; min-height: 226px; padding: 22px 18px 18px; }
-  .note.shape-note.size-sm { width: 256px; min-height: 206px; padding: 20px 16px 16px; }
-  .note.shape-note.size-md { width: 282px; min-height: 226px; padding: 22px 18px 18px; }
-  .note.shape-note.size-lg { width: 300px; min-height: 244px; padding: 24px 19px 19px; }
+  /* 기본 모양: 크기 변형 (한 벽 30장 = 5열 × 6행 그리드에 맞춘 크기) */
+  .note.shape-note { width: 168px; min-height: 150px; padding: 16px 12px 11px; }
+  .note.shape-note.size-sm { width: 156px; min-height: 138px; padding: 14px 11px 10px; }
+  .note.shape-note.size-md { width: 168px; min-height: 150px; padding: 16px 12px 11px; }
+  .note.shape-note.size-lg { width: 178px; min-height: 160px; padding: 17px 13px 12px; }
 
   /* 줄 노트 편지지 */
   .note.shape-letter {
-    width: 278px;
-    min-height: 252px;
-    padding: 20px 14px 16px;
+    width: 172px;
+    min-height: 174px;
+    padding: 16px 11px 11px;
     background-image:
-      repeating-linear-gradient(180deg, transparent 0, transparent 22px, rgba(96,78,52,0.11) 23px),
+      repeating-linear-gradient(180deg, transparent 0, transparent 16px, rgba(96,78,52,0.11) 17px),
       linear-gradient(135deg, rgba(255,255,255,0.48) 0%, rgba(92,68,36,0.07) 100%);
   }
-  .note.shape-letter .note-body { font-size: 16.5px; line-height: 1.42; -webkit-line-clamp: 5; }
+  .note.shape-letter .note-hint { font-size: 19px; }
+  .note.shape-letter .note-body { font-size: 12.5px; line-height: 1.45; -webkit-line-clamp: 6; }
 
   /* 길쭉한 메모 띠 */
   .note.shape-strip {
-    width: 294px;
-    min-height: 166px;
-    padding: 14px 16px 12px;
+    width: 182px;
+    min-height: 122px;
+    padding: 12px 12px 9px;
     background-image:
       linear-gradient(115deg, rgba(255,255,255,0.55) 0%, rgba(92,68,36,0.09) 100%);
   }
-  .note.shape-strip .note-hint { font-size: 25px; }
-  .note.shape-strip .note-body { font-size: 14.5px; line-height: 1.3; -webkit-line-clamp: 2; opacity: 0.8; }
+  .note.shape-strip .note-hint { font-size: 17px; }
+  .note.shape-strip .note-body { font-size: 11.5px; line-height: 1.3; -webkit-line-clamp: 2; opacity: 0.8; }
 
   /* 찢어진 쪽지 */
   .note.shape-torn {
-    width: 274px;
-    min-height: 228px;
+    width: 170px;
+    min-height: 152px;
     border-radius: 2px;
     clip-path: polygon(0 0, 100% 0, 100% 93%, 91% 99%, 82% 94%, 71% 100%, 58% 94%, 46% 99%, 33% 93%, 20% 100%, 9% 94%, 0 98%);
-    padding-bottom: 20px;
+    padding-bottom: 14px;
   }
 
   /* 엽서형 카드 */
   .note.shape-card {
-    width: 282px;
-    min-height: 218px;
+    width: 172px;
+    min-height: 148px;
     border: 1px solid rgba(90, 72, 44, 0.22);
     background-image:
       linear-gradient(140deg, rgba(255,255,255,0.6) 0%, rgba(164,142,102,0.12) 100%);
@@ -358,11 +359,11 @@
   /* 압정 */
   .note.pin .pin-dot {
     position: absolute;
-    top: 7px;
+    top: 5px;
     left: 50%;
     transform: translateX(-50%);
-    width: 9px;
-    height: 9px;
+    width: 7px;
+    height: 7px;
     border-radius: 50%;
     background: radial-gradient(circle at 32% 28%, #5e503d 0%, #241b12 62%, #110c07 100%);
     box-shadow:
@@ -372,33 +373,36 @@
   }
   /* 테이프 */
   .note.tape::before {
-    top: -5px;
+    top: -4px;
     left: 50%;
     right: auto;
     transform: translateX(-50%) rotate(-1.5deg);
-    width: 44px;
-    height: 14px;
+    width: 34px;
+    height: 10px;
     background: rgba(242, 233, 204, 0.72);
     box-shadow: 0 1px 2px rgba(45, 34, 18, 0.14);
   }
 
   .note-hint {
-    margin: 6px 0 9px;
+    margin: 4px 0 5px;
     font-family: var(--font-hand);
-    font-size: 31px;
+    font-size: 22px;
     line-height: 1.08;
     font-weight: 700;
     color: #211b14;
     word-break: keep-all;
     overflow-wrap: anywhere;
   }
-  .note.size-sm .note-hint { font-size: 27px; }
-  .note.size-lg .note-hint { font-size: 34px; }
+  .note.size-sm .note-hint { font-size: 20px; }
+  .note.size-lg .note-hint { font-size: 24px; }
+  /* 모양별 제목 크기(위 size 규칙보다 우선, 긴 제목은 맨 아래 hint-long이 다시 줄임) */
+  .note.shape-letter .note-hint { font-size: 19px; }
+  .note.shape-strip .note-hint { font-size: 17px; }
 
   .note-body {
     font-family: var(--font-pen);
-    font-size: 23px;
-    line-height: 1.24;
+    font-size: 15px;
+    line-height: 1.26;
     color: rgba(43, 36, 28, 0.78);
     display: -webkit-box;
     -webkit-line-clamp: 3;
@@ -410,23 +414,23 @@
   .note-body.is-sealed {
     color: var(--ink-faint);
     font-family: var(--font-ui);
-    font-size: 11px;
+    font-size: 9.5px;
     letter-spacing: 0.02em;
     opacity: 0.8;
     -webkit-line-clamp: 1;
   }
   /* 긴 글은 글자를 조금 줄여 최대한 다 보이게 */
-  .note .note-hint.hint-long { font-size: 22px; }
-  .note .note-body.len-long { font-size: 17px; line-height: 1.36; -webkit-line-clamp: 5; }
-  .note .note-body.len-xl { font-size: 14px; line-height: 1.4; -webkit-line-clamp: 8; }
+  .note .note-hint.hint-long { font-size: 16px; }
+  .note .note-body.len-long { font-size: 12.5px; line-height: 1.36; -webkit-line-clamp: 5; }
+  .note .note-body.len-xl { font-size: 10.5px; line-height: 1.4; -webkit-line-clamp: 7; }
 
   .note-foot {
-    margin-top: 8px;
+    margin-top: 5px;
     display: flex;
     justify-content: space-between;
     align-items: center;
-    gap: 6px;
-    font-size: 9.5px;
+    gap: 4px;
+    font-size: 8.5px;
     color: rgba(92, 79, 61, 0.68);
     font-family: var(--font-ui);
     letter-spacing: 0.01em;
@@ -819,7 +823,7 @@
   var MAX_HINT = 20;
   var MAX_BODY = 160;
   var REPORTS_TO_HIDE = 3;
-  var PER_PAGE = 12;
+  var PAGE_SIZE = 30; /* 한 벽에 붙는 쪽지 수 — 넘으면 새 벽이 자동으로 생깁니다 */
   var WALL_W = 900, WALL_H = 1200;
   var MIN_SCALE = 0.35, MAX_SCALE = 2.2;
 
@@ -1163,19 +1167,67 @@
     });
   }
 
-  /* ================= 담벼락 배치 (12장 = 한 벽) ================= */
-  var SLOT_X = [22, 306, 590];
-  var SLOT_Y = [16, 298, 578, 858];
-  var SLOT_ROT = [-4.2, 2.9, -2.6, 3.6, -1.9, 4.1, -3.1, 2.3, -3.7, 2.0, 4.3, -2.4];
-  var SHAPE_PATTERN = ["letter", "note", "card", "note", "strip", "note", "torn", "note", "letter", "note", "card", "note"];
+  /* ================= 담벼락 배치 (PAGE_SIZE = 30장 = 5열 × 6행 그리드) ================= */
+  var GRID_COLS = 5;
+  var GRID_ROWS = 6;
+  var COL_STEP = 174;
+  var ROW_STEP = 196;
+  var GRID_X0 = 14;
+  var GRID_Y0 = 14;
+  var NOTE_W_EST = 174; /* 가운데 정렬 계산용 기준 폭 */
 
-  function slotFor(i) {
-    var s = i % PER_PAGE;
-    return {
-      x: SLOT_X[s % 3],
-      y: SLOT_Y[Math.floor(s / 3)],
-      rot: SLOT_ROT[s]
-    };
+  var ROT_SEQ = [
+    -4.2, 2.9, -2.6, 3.6, -1.9, 4.1, -3.1, 2.3, -3.7, 2.0,
+     4.3, -2.4, 1.6, -3.4, 2.7, -1.5, 3.3, -4.0, 2.1, -2.9,
+     3.9, -2.2, 4.4, -3.3, 1.8, -4.5, 2.5, -1.7, 3.1, -3.6
+  ];
+  var SHAPE_SEQ = [
+    "card",   "note", "letter", "note",  "strip",
+    "note",   "torn", "note",   "card",  "note",
+    "letter", "note", "strip",  "note",  "torn",
+    "note",   "card", "note",   "letter", "note",
+    "strip",  "note", "torn",   "note",  "letter",
+    "note",   "letter", "note", "card",  "note"
+  ];
+
+  // 한 벽에 놓을 쪽지들의 좌표를 반환.
+  // 가득 찬 벽(30장)은 5×6 그리드 전체를, 남은 장수가 적은 벽은 가운데로 모아 균형 있게 배치.
+  function pageSlots(count) {
+    var slots = [];
+    var i, r, c;
+
+    if (count >= PAGE_SIZE) {
+      for (i = 0; i < PAGE_SIZE; i++) {
+        slots.push({
+          x: GRID_X0 + (i % GRID_COLS) * COL_STEP,
+          y: GRID_Y0 + Math.floor(i / GRID_COLS) * ROW_STEP,
+          rot: ROT_SEQ[i % ROT_SEQ.length],
+          shape: SHAPE_SEQ[i % SHAPE_SEQ.length]
+        });
+      }
+      return slots;
+    }
+
+    var rows = Math.max(1, Math.ceil(count / GRID_COLS));
+    var perRow = Math.ceil(count / rows);
+    var startRow = Math.floor((GRID_ROWS - rows) / 2);
+    var placed = 0;
+    for (r = 0; r < rows; r++) {
+      var rowCount = Math.min(perRow, count - placed);
+      var rowW = (rowCount - 1) * COL_STEP + NOTE_W_EST;
+      var x0 = (WALL_W - rowW) / 2;
+      for (c = 0; c < rowCount; c++) {
+        var gi = (placed + c) % PAGE_SIZE;
+        slots.push({
+          x: Math.round(x0 + c * COL_STEP),
+          y: Math.round(GRID_Y0 + (startRow + r) * ROW_STEP),
+          rot: ROT_SEQ[gi],
+          shape: SHAPE_SEQ[gi]
+        });
+      }
+      placed += rowCount;
+    }
+    return slots;
   }
 
   var wallPage = 0;
@@ -1190,27 +1242,27 @@
       return (n.hint + " " + n.body).toLowerCase().indexOf(q) !== -1;
     }) : all;
 
-    var totalPages = Math.max(1, Math.ceil(matched.length / PER_PAGE));
-    if (!q) totalPages = Math.max(3, totalPages);
+    var totalPages = Math.max(1, Math.ceil(matched.length / PAGE_SIZE));
 
     var viewPage = q ? searchPage : wallPage;
     if (viewPage >= totalPages) viewPage = totalPages - 1;
     if (viewPage < 0) viewPage = 0;
     if (q) searchPage = viewPage; else wallPage = viewPage;
 
-    var pageNotes = matched.slice(viewPage * PER_PAGE, viewPage * PER_PAGE + PER_PAGE);
+    var pageNotes = matched.slice(viewPage * PAGE_SIZE, viewPage * PAGE_SIZE + PAGE_SIZE);
 
     var old = wallCanvas.querySelectorAll(".note");
     for (var k = 0; k < old.length; k++) old[k].remove();
 
+    var slots = pageSlots(pageNotes.length);
     var frag = document.createDocumentFragment();
     pageNotes.forEach(function (n, i) {
-      var slot = slotFor(i);
+      var slot = slots[i];
       var h = hashStr(String(n.id));
-      var jx = (h % 13) - 6;
-      var jy = ((h >>> 4) % 11) - 5;
-      var jr = (((h >>> 8) % 7) - 3) * 0.4;
-      var shape = SHAPE_PATTERN[i % SHAPE_PATTERN.length];
+      var jx = (h % 11) - 5;
+      var jy = ((h >>> 4) % 9) - 4;
+      var jr = (((h >>> 8) % 7) - 3) * 0.32;
+      var shape = slot.shape;
       var sealed = n.isSample && !q && (i % 4 === 2);
 
       var btn = document.createElement("button");
@@ -1517,10 +1569,9 @@
   }
 
   function computeFit() {
+    // 화면 폭에 꽉 차게(최대 100%) — 가운데 정렬
     var vw = Math.max(200, wallViewport.clientWidth);
-    var padTop = parseFloat(window.getComputedStyle(wallViewport).paddingTop) || 0;
-    var vh = Math.max(200, wallViewport.clientHeight - padTop);
-    return Math.min(vw / WALL_W, vh / WALL_H, 1);
+    return Math.min(vw / WALL_W, 1);
   }
 
   function applyScale(next, ax, ay) {
